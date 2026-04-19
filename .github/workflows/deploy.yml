@@ -21,8 +21,4 @@ jobs:
     - name: Push Docker image
       run: docker push ${{ secrets.DOCKER_USERNAME }}/my-app:latest
 
-    - name: Deploy to Kubernetes
-      run: |
-        echo "${{ secrets.KUBECONFIG }}" > kubeconfig
-        export KUBECONFIG=$PWD/kubeconfig
-        kubectl set image deployment/my-app my-container=${{ secrets.DOCKER_USERNAME }}/my-app:latest
+    
